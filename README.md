@@ -85,31 +85,45 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 
 ### 🧰 Toolbox — resume-proven skills
 
-*Resume wali exact 6 categories — sirf wahi skills jo main explain kar sakta hoon.*
+*Sirf wahi skills jo main explain kar sakta hoon — har badge pe naam likha hai, desktop pe mouse hover karne se naam tooltip me bhi dikhega.*
 
 **Programming Languages**
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,javascript,typescript,dart,html,css&perline=6" alt="Programming languages" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" title="Python" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript" title="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" title="TypeScript" />
+  <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&amp;logo=dart&amp;logoColor=white" alt="Dart" title="Dart" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5" title="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&amp;logo=css&amp;logoColor=white" alt="CSS3" title="CSS3" />
 </p>
 
 **Frameworks**
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=flutter,nextjs,fastapi,reactnative&perline=4" alt="Frameworks: Flutter, Next.js, FastAPI, React Native (Expo)" />
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&amp;logo=flutter&amp;logoColor=white" alt="Flutter" title="Flutter" />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js" title="Next.js" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" title="FastAPI" />
+  <img src="https://img.shields.io/badge/React%20Native-61DAFB?style=for-the-badge&amp;logo=react&amp;logoColor=black" alt="React Native" title="React Native" />
 </p>
 
 **Databases and Tools**
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=postgresql,supabase,git,github,vscode,vercel,bash&perline=7" alt="Databases and developer tools" />
+  <img src="https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" title="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&amp;logo=supabase&amp;logoColor=black" alt="Supabase" title="Supabase" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" title="Git" />
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub" title="GitHub" />
+  <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge" alt="VS Code" title="VS Code" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Vercel" title="Vercel" />
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&amp;logo=gnubash&amp;logoColor=white" alt="Bash" title="Bash" />
 </p>
 
 **Core Concepts**
 <p align="center">
-  <img src="https://img.shields.io/badge/Data%20Structures%20and%20Algorithms-1C1B19?style=for-the-badge" alt="Data Structures and Algorithms" />
-  <img src="https://img.shields.io/badge/REST%20APIs-1C1B19?style=for-the-badge" alt="REST APIs" />
-  <img src="https://img.shields.io/badge/Database%20Design-1C1B19?style=for-the-badge" alt="Database Design" />
-  <img src="https://img.shields.io/badge/Unit%20Testing-1C1B19?style=for-the-badge" alt="Unit Testing" />
-  <img src="https://img.shields.io/badge/SQL-1C1B19?style=for-the-badge" alt="SQL" />
-  <img src="https://img.shields.io/badge/Bash-1C1B19?style=for-the-badge" alt="Bash" />
+  <img src="https://img.shields.io/badge/Data%20Structures%20and%20Algorithms-1C1B19?style=for-the-badge" alt="Data Structures and Algorithms" title="Data Structures and Algorithms" />
+  <img src="https://img.shields.io/badge/REST%20APIs-1C1B19?style=for-the-badge" alt="REST APIs" title="REST APIs" />
+  <img src="https://img.shields.io/badge/Database%20Design-1C1B19?style=for-the-badge" alt="Database Design" title="Database Design" />
+  <img src="https://img.shields.io/badge/Unit%20Testing-1C1B19?style=for-the-badge" alt="Unit Testing" title="Unit Testing" />
+  <img src="https://img.shields.io/badge/SQL-1C1B19?style=for-the-badge" alt="SQL" title="SQL" />
+  <img src="https://img.shields.io/badge/Bash-1C1B19?style=for-the-badge" alt="Bash" title="Bash" />
 </p>
 
 ---
