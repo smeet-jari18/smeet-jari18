@@ -1,0 +1,51 @@
+name: Generate Fish Animation
+
+on:
+  # Har 12 ghante me auto-run (fish fresh rehta hai)
+  schedule:
+    - cron: "0 */12 * * *"
+
+  # Actions tab se manually bhi chala sakte ho
+  workflow_dispatch:
+
+  # main branch pe push hone pe bhi run hoga
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Custom script se fish SVG generate karo (light + dark).
+      # Script contributions data GraphQL se lega, fallback HTML scrape.
+      - name: Generate Fish SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/generate_fish.py \
+            --username ${{ github.repository_owner }} \
+            --output dist/smeet-fish.svg \
+            --output-dark dist/smeet-fish-dark.svg
+
+      # Generated SVG ko 'output' branch pe push karo
+      # (README isi branch se fish image load karta hai)
+      - name: Push to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
