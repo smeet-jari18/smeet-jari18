@@ -17,22 +17,20 @@
   <img src="smeet-banner.gif" width="100%" alt="Smeet Jariwala — AI and Full-Stack Developer" />
 </p>
 
-<!-- ================= PHOTO + INTRO (avatar photo ke bottom-left me) ================= -->
-<table>
-  <tr>
-    <td width="70%" valign="top">
-      <h3>Hi, I'm Smeet Jariwala 👋</h3>
-      <b>AI and Full-Stack Developer</b> · B.Tech CSE (Machine Learning and AI)<br />
-      📍 Surat, Gujarat, India<br />
-      🔭 Currently building <a href="https://github.com/smeet-jari18/Code_Crafters">BriefReady</a> and <a href="https://github.com/smeet-jari18/HackCult">LiFE Mitra</a><br />
-      💼 Python Programming Intern @ CodeAlpha (Nov–Dec 2026)<br />
-      ✍️ Writing at <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/">Smeet's Dev Journal</a>
-    </td>
-    <td width="30%" valign="top" align="center">
-      <img src="smeet-photo.png" width="210" alt="Smeet Jariwala photo with my avatar" />
-    </td>
-  </tr>
-</table>
+<!-- ================= PHOTO + INTRO (centered, koi table/box border nahi) ================= -->
+<p align="center">
+  <img src="smeet-photo.png" width="215" alt="Smeet Jariwala photo with my avatar" />
+</p>
+
+<h3 align="center">Hi, I'm Smeet Jariwala 👋</h3>
+
+<p align="center">
+  <b>AI and Full-Stack Developer</b> · B.Tech CSE (Machine Learning and AI)<br />
+  📍 Surat, Gujarat, India<br />
+  🔭 Currently building <a href="https://github.com/smeet-jari18/Code_Crafters">BriefReady</a> and <a href="https://github.com/smeet-jari18/HackCult">LiFE Mitra</a><br />
+  💼 Python Programming Intern @ CodeAlpha (Nov–Dec 2026)<br />
+  ✍️ Writing at <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/">Smeet's Dev Journal</a>
+</p>
 
 <!-- ================= TYPING ANIMATION ================= -->
 <p align="center">
