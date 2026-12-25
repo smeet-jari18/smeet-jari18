@@ -27,6 +27,7 @@
 <p align="center">
   <b>AI and Full-Stack Developer</b> · B.Tech CSE (Machine Learning and AI)<br />
   📍 Surat, Gujarat, India<br />
+  🌐 Portfolio: <a href="https://smeet-jari18.github.io/">smeet-jari18.github.io</a><br />
   🔭 Currently building <a href="https://github.com/smeet-jari18/Code_Crafters">BriefReady</a> and <a href="https://github.com/smeet-jari18/HackCult">LiFE Mitra</a><br />
   💼 Python Programming Intern @ CodeAlpha (Nov–Dec 2026)<br />
   ✍️ Writing at <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/">Smeet's Dev Journal</a>
@@ -39,6 +40,7 @@
 
 <!-- ================= SOCIAL BADGES (assal links) ================= -->
 <p align="center">
+  <a href="https://smeet-jari18.github.io/"><img src="https://img.shields.io/badge/Portfolio-Website-2F4A3A?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" title="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/smeet-jariwala-98b0043a5/"><img src="https://img.shields.io/badge/LinkedIn-Smeet%20Jariwala-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:jariwalasmeet8@gmail.com"><img src="https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/"><img src="https://img.shields.io/badge/Blog-Dev%20Journal-6366F1?style=for-the-badge&logo=blogger&logoColor=white" alt="Dev Journal blog" /></a>
@@ -60,6 +62,7 @@
 
 I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (Machine Learning and AI)** student at **P P Savani University, Surat** (2nd Year, Expected 2029 · CGPA 7.11/10). I build web and mobile products end-to-end — from a Flutter app with Supabase to an evidence-first brand governance platform — and I write about what I learn in my [developer journal](https://smeet-jari18.github.io/smeet-dev-s-journey/).
 
+- 🌐 **Portfolio:** [smeet-jari18.github.io](https://smeet-jari18.github.io/) — mera work, skills, journey aur certificates ek hi jagah
 - 🎓 **B.Tech CSE (Machine Learning and AI)** — P P Savani University, Surat · 2nd Year · Expected 2029 · CGPA 7.11/10
 - 💼 **Python Programming Intern — CodeAlpha** (Nov–Dec 2026, Remote): built a rule-based chatbot, a text-based Hangman game and a stock portfolio tracker with report export
 - 🔭 **Recently:** [BriefReady](https://github.com/smeet-jari18/Code_Crafters) — a local-first PWA that turns messy client messages into clear, evidenced briefs
@@ -241,6 +244,7 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 <p align="center">
   <a href="https://www.linkedin.com/in/smeet-jariwala-98b0043a5/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:jariwalasmeet8@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://smeet-jari18.github.io/"><img src="https://img.shields.io/badge/Portfolio-View%20Work-2F4A3A?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio" title="Portfolio" /></a>
   <a href="https://github.com/smeet-jari18"><img src="https://img.shields.io/badge/GitHub-smeet--jari18-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/"><img src="https://img.shields.io/badge/Blog-Dev%20Journal-6366F1?style=for-the-badge&logo=blogger&logoColor=white" alt="Dev Journal blog" /></a>
 </p>
@@ -251,5 +255,5 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 
 <!-- ================= FOOTER (Sunset connect strip, animated) ================= -->
 <p align="center">
-  <img src="smeet-footer.gif" width="100%" alt="Let's build something useful — open to internships and collaborations. Connect on LinkedIn, Email or Dev Journal." />
+  <img src="smeet-footer.gif" width="100%" alt="Let's build something useful — open to internships and collaborations. Connect on LinkedIn, Email, Portfolio or Dev Journal." />
 </p>
