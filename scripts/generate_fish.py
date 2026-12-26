@@ -5,6 +5,11 @@ The fish swims left-to-right / right-to-left along each row (like a real
 fish), and every non-empty contribution dot disappears exactly when the
 fish reaches it. Two variants are produced: light-mode and dark-mode.
 
+It also generates two static cards in the same output folder --
+smeet-stats.svg (stars / commits / PRs / issues / contributed-to) and
+smeet-top-langs.svg (languages by bytes) -- from the same GitHub data, so
+the profile no longer depends on third-party stats services.
+
 Data sources, in order:
   1. GitHub GraphQL API (needs GITHUB_TOKEN, provided by GitHub Actions)
   2. Public contributions page HTML scrape (fallback, no token needed)
@@ -13,11 +18,13 @@ Standard library only. Run by .github/workflows/fish.yml every 12 hours.
 """
 
 import argparse
+import base64
 import json
 import math
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 from xml.sax.saxutils import escape
@@ -220,6 +227,328 @@ def render(grid, pal):
 
 
 
+# ---------------------------------------------------------------------------
+# Stats + top-languages cards (self-hosted, same output folder as the fish)
+# ---------------------------------------------------------------------------
+
+CARD_BG = "#F3EFE7"
+CARD_BORDER = "#2F4A3A"
+CARD_TITLE = "#2F4A3A"
+CARD_TEXT = "#1C1B19"
+CARD_ACCENT = "#D2552B"
+FONT_STACK = "'Segoe UI',Helvetica,Arial,sans-serif"
+
+LANG_COLORS = {
+    "JavaScript": "#F1E05A", "TypeScript": "#3178C6", "Dart": "#00B4AB",
+    "HTML": "#E34C26", "CSS": "#563D7C", "Python": "#3572A5",
+    "C++": "#F34B7D", "C": "#555555", "PLpgSQL": "#336791",
+    "CMake": "#04529B", "Shell": "#89E051", "Swift": "#F05138",
+    "Kotlin": "#A97BFF", "Dockerfile": "#384D54", "Go": "#00ADD8",
+    "Rust": "#DEA584", "Java": "#B07219", "Vue": "#41B883",
+}
+
+
+def gh_get_json(url, token=None):
+    headers = {"User-Agent": "smeet-profile-generator",
+               "Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
+    return json.loads(http(req).decode("utf-8"))
+
+
+def graphql_user(token, query, variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    headers = {"User-Agent": "smeet-profile-generator",
+               "Accept": "application/vnd.github+json",
+               "Content-Type": "application/json",
+               "Authorization": "Bearer " + token}
+    req = urllib.request.Request("https://api.github.com/graphql",
+                                 data=body, headers=headers, method="POST")
+    resp = json.loads(http(req).decode("utf-8"))
+    if resp.get("errors"):
+        raise RuntimeError(str(resp["errors"])[:300])
+    return resp["data"]["user"]
+
+
+def stats_from_graphql(user, token):
+    q1 = """
+    query($login: String!) {
+      user(login: $login) {
+        name
+        avatarUrl(size: 120)
+        pullRequests(first: 1) { totalCount }
+        issues(first: 1) { totalCount }
+        contributionsCollection { totalCommitContributions }
+      }
+    }"""
+    u = graphql_user(token, q1, {"login": user})
+    stats = {
+        "name": u.get("name"), "avatar_url": u.get("avatarUrl"),
+        "prs": (u.get("pullRequests") or {}).get("totalCount", 0),
+        "issues": (u.get("issues") or {}).get("totalCount", 0),
+        "commits": (u.get("contributionsCollection") or {}).get(
+            "totalCommitContributions", 0),
+    }
+    # Contributed-to: distinct external repos contributed to in the last year.
+    q2 = """
+    query($login: String!, $cursor: String) {
+      user(login: $login) {
+        contributionsCollection {
+          repositoryContributions(first: 100, after: $cursor) {
+            pageInfo { hasNextPage endCursor }
+            nodes { repository { nameWithOwner owner { login } } }
+          }
+        }
+      }
+    }"""
+    external = set()
+    cursor = None
+    for _ in range(3):
+        cu = graphql_user(token, q2, {"login": user, "cursor": cursor})
+        conn = ((cu.get("contributionsCollection") or {})
+                .get("repositoryContributions") or {})
+        for node in conn.get("nodes") or []:
+            repo = node.get("repository") or {}
+            owner = (repo.get("owner") or {}).get("login") or ""
+            if repo.get("nameWithOwner") and owner.lower() != user.lower():
+                external.add(repo["nameWithOwner"])
+        info = conn.get("pageInfo") or {}
+        if not info.get("hasNextPage"):
+            break
+        cursor = info.get("endCursor")
+    stats["contributed"] = len(external)
+    # Stars earned + language bytes from own (non-fork) repositories.
+    q3 = """
+    query($login: String!, $cursor: String) {
+      user(login: $login) {
+        repositories(ownerAffiliations: OWNER, first: 100, after: $cursor) {
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            isFork
+            stargazerCount
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+              edges { size node { name } }
+            }
+          }
+        }
+      }
+    }"""
+    stars = 0
+    langs = {}
+    cursor = None
+    for _ in range(5):
+        ru = graphql_user(token, q3, {"login": user, "cursor": cursor})
+        conn = ru.get("repositories") or {}
+        for node in conn.get("nodes") or []:
+            if node.get("isFork"):
+                continue
+            stars += node.get("stargazerCount") or 0
+            for e in ((node.get("languages") or {}).get("edges") or []):
+                nm = (e.get("node") or {}).get("name")
+                if nm:
+                    langs[nm] = langs.get(nm, 0) + (e.get("size") or 0)
+        info = conn.get("pageInfo") or {}
+        if not info.get("hasNextPage"):
+            break
+        cursor = info.get("endCursor")
+    stats["stars"] = stars
+    return stats, langs
+
+
+def stats_from_rest(user, token):
+    """Fallback when GraphQL is unavailable (also used for local tests)."""
+    since = (date.today() - timedelta(days=365)).isoformat()
+    profile = gh_get_json(f"https://api.github.com/users/{user}", token)
+    repos = gh_get_json(
+        f"https://api.github.com/users/{user}/repos?per_page=100&type=owner",
+        token)
+    stats = {"name": profile.get("name"),
+             "avatar_url": profile.get("avatar_url")}
+    stats["stars"] = sum(r.get("stargazers_count") or 0
+                         for r in repos if not r.get("fork"))
+    langs = {}
+    for r in repos:
+        if r.get("fork") or not r.get("languages_url"):
+            continue
+        for k, v in gh_get_json(r["languages_url"], token).items():
+            langs[k] = langs.get(k, 0) + v
+
+    def search_total(endpoint, q, per_page=1):
+        url = (f"https://api.github.com/search/{endpoint}?q="
+               + urllib.parse.quote(q) + f"&per_page={per_page}")
+        return gh_get_json(url, token)
+
+    stats["prs"] = search_total(
+        "issues", f"is:pr author:{user}").get("total_count", 0)
+    stats["issues"] = search_total(
+        "issues", f"is:issue author:{user}").get("total_count", 0)
+    stats["commits"] = search_total(
+        "commits", f"author:{user} author-date:>={since}").get(
+            "total_count", 0)
+    external = set()
+    q = f"author:{user} created:>={since}"
+    for item in search_total("issues", q, per_page=100).get("items") or []:
+        full = item.get("repository", {}).get("full_name", "")
+        if full and full.split("/")[0].lower() != user.lower():
+            external.add(full)
+    stats["contributed"] = len(external)
+    return stats, langs
+
+
+def fetch_avatar_uri(url):
+    if not url:
+        return None
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "smeet-profile-generator"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read()
+            mime = (r.headers.get_content_type() or "image/png").split(";")[0]
+        if len(data) > 200_000:
+            return None
+        return "data:%s;base64,%s" % (
+            mime, base64.b64encode(data).decode())
+    except Exception:
+        return None
+
+
+def render_stats_svg(stats, username, avatar_uri):
+    name = stats.get("name") or username
+    title = escape(f"{name}'s GitHub Stats")
+    rows = [
+        ("Total Stars Earned:", stats.get("stars", 0)),
+        ("Total Commits (last year):", stats.get("commits", 0)),
+        ("Total PRs:", stats.get("prs", 0)),
+        ("Total Issues:", stats.get("issues", 0)),
+        ("Contributed to (last year):", stats.get("contributed", 0)),
+    ]
+    width, height = 495, 205
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">',
+        f"<title>{title}</title>",
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" '
+        f'fill="{CARD_BG}" stroke="{CARD_BORDER}"/>',
+        f'<text x="25" y="38" font-family="{FONT_STACK}" font-size="18" '
+        f'font-weight="700" fill="{CARD_TITLE}">{title}</text>',
+    ]
+    for i, (label, value) in enumerate(rows):
+        y = 78 + i * 30
+        parts.append(f'<rect x="25" y="{y - 10}" width="8" height="8" rx="2" '
+                     f'fill="{CARD_ACCENT}"/>')
+        parts.append(f'<text x="44" y="{y}" font-family="{FONT_STACK}" '
+                     f'font-size="14" fill="{CARD_TEXT}">{escape(label)}</text>')
+        parts.append(f'<text x="300" y="{y}" font-family="{FONT_STACK}" '
+                     f'font-size="14" font-weight="700" '
+                     f'fill="{CARD_TEXT}">{value:,}</text>')
+        if i < len(rows) - 1:
+            parts.append(f'<line x1="25" y1="{y + 10}" x2="470" y2="{y + 10}" '
+                         f'stroke="{CARD_BORDER}" stroke-opacity="0.12"/>')
+    cx, cy, rr = 432, 102, 40
+    if avatar_uri:
+        parts.append(
+            f'<defs><clipPath id="av"><circle cx="{cx}" cy="{cy}" '
+            f'r="{rr}"/></clipPath></defs>')
+        parts.append(
+            f'<image x="{cx - rr}" y="{cy - rr}" width="{2 * rr}" '
+            f'height="{2 * rr}" href="{avatar_uri}" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#av)"/>')
+    else:
+        initial = escape((name or "?").strip()[:1].upper())
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="{CARD_BORDER}"/>')
+        parts.append(
+            f'<text x="{cx}" y="{cy + 10}" text-anchor="middle" '
+            f'font-family="{FONT_STACK}" font-size="28" font-weight="700" '
+            f'fill="{CARD_BG}">{initial}</text>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" '
+                 f'stroke="{CARD_BORDER}" stroke-opacity="0.3"/>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def render_langs_svg(langs):
+    total = sum(langs.values())
+    items = sorted(langs.items(), key=lambda kv: -kv[1])
+    top = items[:8]
+    other = total - sum(v for _, v in top)
+    width = 340
+    rows = max(1, (len(top) + 1) // 2)
+    height = 78 + rows * 24 + 8
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">',
+        "<title>Most Used Languages</title>",
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" '
+        f'fill="{CARD_BG}" stroke="{CARD_BORDER}"/>',
+        f'<text x="20" y="32" font-family="{FONT_STACK}" font-size="16" '
+        f'font-weight="700" fill="{CARD_ACCENT}">Most Used Languages</text>',
+    ]
+    if total <= 0 or not top:
+        parts.append(f'<text x="20" y="64" font-family="{FONT_STACK}" '
+                     f'font-size="13" fill="{CARD_TEXT}">No language data</text>')
+        parts.append("</svg>")
+        return "\n".join(parts)
+    bar_x, bar_y, bar_w = 20, 44, 300
+    parts.append(
+        f'<defs><clipPath id="bar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" '
+        f'height="8" rx="4"/></clipPath></defs>')
+    parts.append(f'<g clip-path="url(#bar)">')
+    x = bar_x
+    for nm, v in top:
+        w = bar_w * v / total
+        color = LANG_COLORS.get(nm, "#8A8D93")
+        parts.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{w:.2f}" height="8" '
+                     f'fill="{color}"/>')
+        x += w
+    if other > 0:
+        parts.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{bar_x + bar_w - x:.2f}" '
+                     f'height="8" fill="#C9C2B4"/>')
+    parts.append("</g>")
+    for i, (nm, v) in enumerate(top):
+        col, row = i % 2, i // 2
+        lx = 20 if col == 0 else 178
+        ly = 80 + row * 24
+        color = LANG_COLORS.get(nm, "#8A8D93")
+        label_nm = nm if len(nm) <= 14 else nm[:13] + "…"
+        pct = v / total * 100
+        parts.append(f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{color}"/>')
+        parts.append(
+            f'<text x="{lx + 16}" y="{ly}" font-family="{FONT_STACK}" '
+            f'font-size="12" fill="{CARD_TEXT}">'
+            f'{escape(label_nm)} {pct:.2f}%</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def generate_cards(user, token, out_dir):
+    stats, langs, source = None, None, None
+    if token:
+        try:
+            stats, langs = stats_from_graphql(user, token)
+            source = "GraphQL"
+        except Exception as e:
+            print(f"stats GraphQL failed ({e}), falling back to REST",
+                  file=sys.stderr)
+    if stats is None:
+        stats, langs = stats_from_rest(user, token)
+        source = "REST"
+    avatar_uri = fetch_avatar_uri(stats.get("avatar_url"))
+    os.makedirs(out_dir, exist_ok=True)
+    stats_path = os.path.join(out_dir, "smeet-stats.svg")
+    langs_path = os.path.join(out_dir, "smeet-top-langs.svg")
+    with open(stats_path, "w", encoding="utf-8") as f:
+        f.write(render_stats_svg(stats, user, avatar_uri))
+    with open(langs_path, "w", encoding="utf-8") as f:
+        f.write(render_langs_svg(langs))
+    print(f"stats cards ({source}): stars={stats.get('stars')} "
+          f"commits={stats.get('commits')} prs={stats.get('prs')} "
+          f"issues={stats.get('issues')} "
+          f"contributed={stats.get('contributed')}")
+    print("wrote", stats_path)
+    print("wrote", langs_path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--username", required=True)
@@ -246,6 +575,16 @@ def main():
         with open(path, "w") as f:
             f.write(render(grid, PALETTES[mode]))
         print("wrote", path)
+
+    # Stats + top-languages cards, same output folder as the fish.
+    # Fish files are already written above, so a stats failure can
+    # never break the fish animation.
+    try:
+        generate_cards(args.username, token,
+                       os.path.dirname(os.path.abspath(args.output)))
+    except Exception as e:
+        print(f"stats cards failed ({e}) - fish files already written",
+              file=sys.stderr)
 
 
 if __name__ == "__main__":
