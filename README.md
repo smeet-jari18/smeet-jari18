@@ -138,8 +138,8 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
     <img height="165" src="https://streak-stats.demolab.com/?user=smeet-jari18&amp;background=F3EFE7&amp;border=2F4A3A&amp;stroke=D2552B&amp;ring=2F4A3A&amp;fire=D2552B&amp;currStreakNum=D2552B&amp;currStreakLabel=2F4A3A&amp;sideNums=1C1B19&amp;sideLabels=2F4A3A&amp;dates=1C1B19&amp;hide_border=false&amp;border_radius=10" alt="Smeet's GitHub streak" />
   </p>
   <p>
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=smeet-jari18&amp;show_icons=true&amp;count_private=true&amp;bg_color=F3EFE7&amp;title_color=2F4A3A&amp;text_color=1C1B19&amp;icon_color=D2552B&amp;border_color=2F4A3A&amp;rank_icon=github" alt="Smeet's GitHub stats" />
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=smeet-jari18&amp;layout=compact&amp;langs_count=8&amp;bg_color=F3EFE7&amp;title_color=D2552B&amp;text_color=1C1B19&amp;border_color=2F4A3A" alt="Smeet's top languages" />
+    <img height="165" src="https://raw.githubusercontent.com/smeet-jari18/smeet-jari18/output/smeet-stats.svg" alt="Smeet's GitHub stats" />
+    <img height="165" src="https://raw.githubusercontent.com/smeet-jari18/smeet-jari18/output/smeet-top-langs.svg" alt="Smeet's top languages" />
   </p>
 </div>
 
