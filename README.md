@@ -29,7 +29,7 @@
   📍 Surat, Gujarat, India<br />
   🌐 Portfolio: <a href="https://smeet-jari18.github.io/">smeet-jari18.github.io</a><br />
   🔭 Currently building <a href="https://github.com/smeet-jari18/Code_Crafters">BriefReady</a> and <a href="https://github.com/smeet-jari18/HackCult">LiFE Mitra</a><br />
-  💼 Python Programming Intern @ CodeAlpha (Nov–Dec 2026)<br />
+  💼 Python Programming Intern @ CodeAlpha (1 – 30 Nov 20266)<br />
   ✍️ Writing at <a href="https://smeet-jari18.github.io/smeet-dev-s-journey/">Smeet's Dev Journal</a>
 </p>
 
@@ -64,7 +64,7 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 
 - 🌐 **Portfolio:** [smeet-jari18.github.io](https://smeet-jari18.github.io/) — mera work, skills, journey aur certificates ek hi jagah
 - 🎓 **B.Tech CSE (Machine Learning and AI)** — P P Savani University, Surat · 2nd Year · Expected 2029 · CGPA 7.11/10
-- 💼 **Python Programming Intern — CodeAlpha** (Nov–Dec 2026, Remote): built a rule-based chatbot, a text-based Hangman game and a stock portfolio tracker with report export
+- 💼 **Python Programming Intern — CodeAlpha** (1 – 30 Nov 20266, Remote): built a rule-based chatbot, a text-based Hangman game and a stock portfolio tracker with report export
 - 🔭 **Recently:** [BriefReady](https://github.com/smeet-jari18/Code_Crafters) — a local-first PWA that turns messy client messages into clear, evidenced briefs
 - 🤝 **HackCult (Mission LiFE):** participant/contributor (problem HC26-GEDA01) — shipped the **LiFE Mitra** Flutter app + web admin portal
 - ✍️ **Technical blogger:** [Smeet's Dev Journal](https://smeet-jari18.github.io/smeet-dev-s-journey/) — articles across AI/ML, Web Dev, Backend, DSA and more
@@ -223,7 +223,7 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 
 ### 🏆 Achievements and Certifications
 
-- 🎓 **CodeAlpha — Python Programming Internship Certificate** (Nov–Dec 2026): 3 certified tasks (chatbot, Hangman game, stock portfolio tracker)
+- 🎓 **CodeAlpha — Python Programming Internship Certificate** (1 – 30 Nov 20266): 3 certified tasks (chatbot, Hangman game, stock portfolio tracker)
 - 📜 **PPSU Alumni Association — Certificate of Appreciation**, Alumni Reunion 2026 (volunteer work)
 - 🌿 **HackCult — Mission LiFE (HC26-GEDA01):** participant/contributor — shipped the LiFE Mitra Flutter app and web admin portal
 - 🦈 **GitHub profile achievements:** Pull Shark and Quickdraw
