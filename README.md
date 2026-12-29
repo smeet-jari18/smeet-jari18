@@ -257,5 +257,3 @@ I'm **Smeet Jariwala**, an **AI and Full-Stack Developer** and a **B.Tech CSE (M
 <p align="center">
   <img src="smeet-footer.gif" width="100%" alt="Let's build something useful — open to internships and collaborations. Connect on LinkedIn, Email, Portfolio or Dev Journal." />
 </p>
-
-
